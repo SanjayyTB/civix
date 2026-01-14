@@ -1,0 +1,269 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  /* Typography */
+  --font-glitch: 'Orbitron', 'JetBrains Mono', monospace;
+  --font-body: 'Rajdhani', 'Space Mono', sans-serif;
+  --font-terminal: 'Share Tech Mono', 'JetBrains Mono', monospace;
+
+  /* Cyber-Oracle Color Palette */
+  --void-black: #000000;
+  --near-black: #0a0a0f;
+  --deep-space: #050508;
+  --panel-dark: rgba(10, 10, 15, 0.85);
+  --panel-glass: rgba(15, 15, 25, 0.6);
+
+  /* Neon Accents */
+  --neon-cyan: #00f3ff;
+  --neon-cyan-glow: rgba(0, 243, 255, 0.4);
+  --neon-amber: #ffb627;
+  --neon-amber-glow: rgba(255, 182, 39, 0.4);
+  --neon-violet: #bc13fe;
+  --neon-violet-glow: rgba(188, 19, 254, 0.4);
+  --neon-crimson: #ff0055;
+  --neon-crimson-glow: rgba(255, 0, 85, 0.4);
+
+  /* Legacy colors (for compatibility) */
+  --neon-purple: var(--neon-violet);
+  --neon-gold: var(--neon-amber);
+  --bg-obsidian: var(--near-black);
+  --bg-panel: var(--panel-dark);
+
+  /* Text */
+  --text-main: #e8e8f0;
+  --text-dim: #6a6a75;
+  --text-whisper: #3a3a45;
+
+  /* Grid & Borders */
+  --grid-line: rgba(0, 243, 255, 0.08);
+  --border-subtle: rgba(255, 255, 255, 0.1);
+
+  /* Success/Danger */
+  --success: #00ff88;
+  --danger: var(--neon-crimson);
+
+  /* Base Settings */
+  font-family: var(--font-body);
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: dark;
+  color: var(--text-main);
+  background-color: var(--near-black);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Blue Noise Background */
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 100vw;
+  min-height: 100vh;
+  background: var(--near-black);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animated blue noise effect */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 50%, rgba(0, 243, 255, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 80% 50%, rgba(188, 19, 254, 0.03) 0%, transparent 50%);
+  animation: breathe 8s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Subtle grid overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 60px 60px;
+  background-position: center center;
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: 0;
+}
+
+#root {
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+/* === CORE ANIMATIONS === */
+
+@keyframes breathe {
+
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes glitch {
+  0% {
+    transform: translate(0);
+  }
+
+  20% {
+    transform: translate(-2px, 2px);
+  }
+
+  40% {
+    transform: translate(-2px, -2px);
+  }
+
+  60% {
+    transform: translate(2px, 2px);
+  }
+
+  80% {
+    transform: translate(2px, -2px);
+  }
+
+  100% {
+    transform: translate(0);
+  }
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes glow-pulse {
+
+  0%,
+  100% {
+    box-shadow: 0 0 5px currentColor,
+      0 0 10px currentColor;
+  }
+
+  50% {
+    box-shadow: 0 0 10px currentColor,
+      0 0 20px currentColor,
+      0 0 30px currentColor;
+  }
+}
+
+/* === UTILITY CLASSES === */
+
+.breathe {
+  animation: breathe 6s ease-in-out infinite;
+}
+
+.pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.glow-cyan {
+  text-shadow: 0 0 10px var(--neon-cyan-glow),
+    0 0 20px var(--neon-cyan-glow);
+}
+
+.glow-violet {
+  text-shadow: 0 0 10px var(--neon-violet-glow),
+    0 0 20px var(--neon-violet-glow);
+}
+
+.glow-amber {
+  text-shadow: 0 0 10px var(--neon-amber-glow),
+    0 0 20px var(--neon-amber-glow);
+}
+
+/* Smooth transitions - nothing snaps */
+* {
+  transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Disable transitions for inputs and buttons to maintain responsiveness */
+input,
+button,
+select,
+textarea {
+  transition: none;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--deep-space);
+  border-left: 1px solid var(--grid-line);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--neon-cyan);
+  box-shadow: 0 0 10px var(--neon-cyan-glow);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--neon-violet);
+  box-shadow: 0 0 15px var(--neon-violet-glow);
+}

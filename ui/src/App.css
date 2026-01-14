@@ -1,0 +1,610 @@
+/* === CYBER-ORACLE INTERFACE === */
+
+/* === HEX-FRACTURED COMMAND RING LAYOUT === */
+
+.layout {
+  display: grid;
+  grid-template-columns: 380px 1fr 420px;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "oracle oracle oracle"
+    "geo-sectors world-core agents"
+    "divine divine divine";
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  position: relative;
+  animation: breathe 8s ease-in-out infinite;
+}
+
+/* === ORACLE HEADER (Global Awareness Halo) === */
+
+.header {
+  grid-area: oracle;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 40px;
+  height: 90px;
+  background: linear-gradient(180deg, var(--panel-dark) 0%, transparent 100%);
+  border-bottom: 2px solid var(--neon-cyan);
+  box-shadow:
+    0 0 30px var(--neon-cyan-glow),
+    inset 0 -1px 20px rgba(0, 243, 255, 0.1);
+  backdrop-filter: blur(15px);
+  z-index: 100;
+  position: relative;
+}
+
+.header::before {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg,
+      transparent 0%,
+      var(--neon-cyan) 20%,
+      var(--neon-violet) 50%,
+      var(--neon-cyan) 80%,
+      transparent 100%);
+  animation: shimmer 3s linear infinite;
+}
+
+.glitch-text {
+  font-family: var(--font-glitch);
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--text-main);
+  text-shadow:
+    2px 0 var(--neon-violet),
+    -2px 0 var(--neon-cyan),
+    0 0 20px var(--neon-cyan-glow);
+  position: relative;
+  animation: pulse 3s ease-in-out infinite;
+}
+
+.glitch-text::before {
+  content: attr(data-text);
+  position: absolute;
+  left: -2px;
+  text-shadow: -2px 0 var(--neon-crimson);
+  clip: rect(0, 900px, 0, 0);
+  animation: glitch 0.3s infinite linear alternate-reverse;
+  opacity: 0.8;
+}
+
+.step-counter {
+  font-family: var(--font-terminal);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--neon-amber);
+  border: 2px solid var(--neon-amber);
+  padding: 8px 20px;
+  background: rgba(255, 182, 39, 0.05);
+  box-shadow:
+    0 0 15px var(--neon-amber-glow),
+    inset 0 0 10px rgba(255, 182, 39, 0.1);
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+
+/* === PANEL STYLING === */
+
+.panel-left,
+.panel-right {
+  background: var(--panel-glass);
+  backdrop-filter: blur(10px);
+  padding: 25px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: relative;
+}
+
+.panel-left {
+  grid-area: geo-sectors;
+  border-right: 1px solid var(--neon-cyan);
+  box-shadow: inset -10px 0 30px rgba(0, 243, 255, 0.05);
+}
+
+.panel-right {
+  grid-area: agents;
+  border-left: 1px solid var(--neon-violet);
+  box-shadow: inset 10px 0 30px rgba(188, 19, 254, 0.05);
+}
+
+/* Breathing glow effect on panels */
+.panel-left::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(180deg,
+      transparent 0%,
+      var(--neon-cyan) 50%,
+      transparent 100%);
+  animation: breathe 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.panel-right::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(180deg,
+      transparent 0%,
+      var(--neon-violet) 50%,
+      transparent 100%);
+  animation: breathe 4s ease-in-out infinite 2s;
+  pointer-events: none;
+}
+
+.section-header {
+  font-family: var(--font-glitch);
+  color: var(--neon-cyan);
+  border-bottom: 2px solid var(--neon-cyan);
+  padding-bottom: 8px;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-shadow: 0 0 10px var(--neon-cyan-glow);
+}
+
+/* === NEURAL SLAB CARDS (Regions/Agents) === */
+
+.hex-card {
+  position: relative;
+  background: linear-gradient(135deg,
+      rgba(0, 243, 255, 0.03) 0%,
+      rgba(0, 0, 0, 0.4) 100%);
+  border: 1px solid var(--border-subtle);
+  padding: 18px;
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  clip-path: polygon(12px 0, 100% 0,
+      100% calc(100% - 12px),
+      calc(100% - 12px) 100%,
+      0 100%, 0 12px);
+  overflow: hidden;
+}
+
+.hex-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg,
+      var(--neon-cyan) 0%,
+      var(--neon-violet) 100%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.hex-card:hover {
+  border-color: var(--neon-cyan);
+  box-shadow:
+    0 0 20px var(--neon-cyan-glow),
+    inset 0 0 30px rgba(0, 243, 255, 0.1);
+  transform: translateX(8px) scale(1.02);
+  background: rgba(0, 243, 255, 0.08);
+}
+
+.hex-card:hover::before {
+  opacity: 0.05;
+}
+
+/* Pulsing border effect */
+.hex-card::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(90deg,
+      transparent,
+      var(--neon-cyan),
+      transparent);
+  opacity: 0;
+  clip-path: polygon(12px 0, 100% 0,
+      100% calc(100% - 12px),
+      calc(100% - 12px) 100%,
+      0 100%, 0 12px);
+  animation: shimmer 2s linear infinite;
+  pointer-events: none;
+}
+
+.hex-card:hover::after {
+  opacity: 0.3;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  margin-top: 6px;
+  color: var(--text-dim);
+  font-family: var(--font-terminal);
+}
+
+.stat-val {
+  color: var(--text-main);
+  font-weight: 700;
+  text-shadow: 0 0 5px currentColor;
+}
+
+/* === WORLD CORE (Center) === */
+
+.main-view {
+  grid-area: world-core;
+  position: relative;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+  overflow-y: auto;
+  background: radial-gradient(circle at center,
+      rgba(0, 243, 255, 0.02) 0%,
+      transparent 70%);
+}
+
+.resource-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+/* === EVENT STREAM === */
+
+.log-entry {
+  font-family: var(--font-terminal);
+  font-size: 0.85rem;
+  padding: 12px;
+  border-left: 3px solid var(--text-dim);
+  margin-bottom: 12px;
+  background: linear-gradient(90deg,
+      rgba(255, 255, 255, 0.03),
+      transparent);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.log-entry::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: currentColor;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.log-entry:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-left-color: var(--neon-cyan);
+  transform: translateX(5px);
+}
+
+.log-entry:hover::before {
+  opacity: 1;
+}
+
+.log-entry.critical {
+  border-left-color: var(--neon-crimson);
+  box-shadow: inset 15px 0 25px rgba(255, 0, 85, 0.1);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* === DIVINE CONSOLE (God Mode Input Well) === */
+
+.god-interface {
+  grid-area: divine;
+  position: relative;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto 25px;
+  background: var(--void-black);
+  border: 2px solid var(--neon-amber);
+  padding: 15px;
+  display: flex;
+  gap: 15px;
+  box-shadow:
+    0 0 40px var(--neon-amber-glow),
+    inset 0 0 30px rgba(255, 182, 39, 0.1);
+  z-index: 100;
+  align-items: center;
+  clip-path: polygon(20px 0, calc(100% - 20px) 0,
+      100% 20px, 100% calc(100% - 20px),
+      calc(100% - 20px) 100%, 20px 100%,
+      0 calc(100% - 20px), 0 20px);
+  animation: breathe 6s ease-in-out infinite;
+}
+
+/* Gravitational pull effect */
+.god-interface::before {
+  content: '';
+  position: absolute;
+  inset: -20px;
+  background: radial-gradient(circle at center,
+      var(--neon-amber-glow) 0%,
+      transparent 70%);
+  opacity: 0.3;
+  animation: pulse 3s ease-in-out infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.god-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--neon-amber);
+  font-family: var(--font-terminal);
+  font-size: 1.1rem;
+  padding: 12px;
+  text-shadow: 0 0 10px var(--neon-amber-glow);
+}
+
+.god-input::placeholder {
+  color: rgba(255, 182, 39, 0.4);
+  font-style: italic;
+}
+
+.god-input:focus {
+  outline: none;
+  text-shadow: 0 0 15px var(--neon-amber-glow);
+}
+
+.god-btn {
+  background: var(--neon-amber);
+  color: var(--void-black);
+  border: none;
+  padding: 12px 30px;
+  font-weight: 900;
+  font-family: var(--font-glitch);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  cursor: pointer;
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  transition: all 0.3s ease;
+  box-shadow: 0 0 15px var(--neon-amber-glow);
+}
+
+.god-btn:hover {
+  background: var(--text-main);
+  box-shadow: 0 0 30px var(--neon-amber-glow);
+  transform: scale(1.05);
+}
+
+.god-btn:active {
+  transform: scale(0.95);
+}
+
+/* === AGENT MINDSPACE MODAL === */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.92);
+  backdrop-filter: blur(8px);
+  z-index: 200;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.chat-terminal {
+  width: 700px;
+  height: 600px;
+  background: var(--deep-space);
+  border: 2px solid var(--neon-violet);
+  display: flex;
+  flex-direction: column;
+  box-shadow:
+    0 0 60px var(--neon-violet-glow),
+    inset 0 0 40px rgba(188, 19, 254, 0.1);
+  clip-path: polygon(20px 0, calc(100% - 20px) 0,
+      100% 20px, 100% calc(100% - 20px),
+      calc(100% - 20px) 100%, 20px 100%,
+      0 calc(100% - 20px), 0 20px);
+  animation: slideIn 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.chat-header {
+  background: rgba(188, 19, 254, 0.15);
+  padding: 18px 25px;
+  border-bottom: 2px solid var(--neon-violet);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-terminal);
+  box-shadow: 0 5px 20px rgba(188, 19, 254, 0.2);
+}
+
+.chat-header button {
+  font-family: var(--font-terminal);
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.chat-header button:hover {
+  color: var(--neon-crimson);
+  text-shadow: 0 0 10px var(--neon-crimson-glow);
+  transform: scale(1.1);
+}
+
+.chat-logs {
+  flex: 1;
+  padding: 25px;
+  overflow-y: auto;
+  font-family: var(--font-terminal);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.msg-agent {
+  color: var(--neon-cyan);
+  margin-bottom: 15px;
+  padding: 10px;
+  background: rgba(0, 243, 255, 0.05);
+  border-left: 3px solid var(--neon-cyan);
+  animation: fadeIn 0.3s ease;
+}
+
+.msg-user {
+  color: var(--neon-amber);
+  text-align: right;
+  margin-bottom: 15px;
+  padding: 10px;
+  background: rgba(255, 182, 39, 0.05);
+  border-right: 3px solid var(--neon-amber);
+  animation: fadeIn 0.3s ease;
+}
+
+/* === RESPONSIVE ADJUSTMENTS === */
+
+@media (max-width: 1400px) {
+  .layout {
+    grid-template-columns: 320px 1fr 360px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-areas:
+      "oracle"
+      "geo-sectors"
+      "world-core"
+      "agents"
+      "divine";
+  }
+
+  .panel-left,
+  .panel-right {
+    max-height: 300px;
+  }
+}
+
+/* === SPECIAL EFFECTS === */
+
+/* Scarcity distortion effect */
+.scarcity-distort {
+  filter: hue-rotate(45deg) saturate(1.5);
+  animation: glitch 0.5s infinite;
+}
+
+/* Revolution shake */
+.revolution-shake {
+  animation: shake 0.5s ease-in-out infinite;
+}
+
+@keyframes shake {
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-5px) rotate(-1deg);
+  }
+
+  75% {
+    transform: translateX(5px) rotate(1deg);
+  }
+}
+
+/* Tech breakthrough burst */
+.tech-burst {
+  position: relative;
+  animation: burst 0.6s ease-out;
+}
+
+@keyframes burst {
+  0% {
+    box-shadow: 0 0 0 0 var(--neon-cyan);
+    transform: scale(1);
+  }
+
+  50% {
+    box-shadow: 0 0 30px 10px var(--neon-cyan-glow);
+    transform: scale(1.1);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+    transform: scale(1);
+  }
+}
+
+/* Leaking resource bar */
+.resource-leak {
+  position: relative;
+  overflow: visible;
+}
+
+.resource-leak::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background: linear-gradient(180deg, currentColor, transparent);
+  opacity: 0.6;
+  animation: drip 2s ease-in-out infinite;
+}
+
+@keyframes drip {
+
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.6;
+  }
+
+  50% {
+    transform: translateY(5px);
+    opacity: 0.3;
+  }
+}
